@@ -21,8 +21,8 @@ export default function HomePage() {
           <p className="brand-lockup">Fullstrength</p>
           <h1>Learn the tool. Use its full strength.</h1>
           <p className="support">
-            Practical Claude and Gemini playbooks with short labs — so you know
-            what to build, not just what shipped.
+            Full Claude and Gemini toolkits explained plainly — products,
+            releases, and labs — so you know what to open and what to build.
           </p>
           <div className="cta-row">
             <Link className="btn btn-primary" href="/claude">
@@ -38,7 +38,10 @@ export default function HomePage() {
       <section className="shell section-block">
         <div className="section-heading">
           <h2>Pick a playbook</h2>
-          <p>Two tools. Clear explanations. Labs you can finish today.</p>
+          <p>
+            Two ecosystems. Every major tool, what shipped when, and labs you can
+            finish today.
+          </p>
         </div>
         <div className="tool-strip">
           {tools.map((tool) => (
@@ -60,15 +63,15 @@ export default function HomePage() {
           <div className="how-step">
             <span className="how-step__index">01</span>
             <div>
-              <h3>Read the playbook</h3>
-              <p>What the tool is, which features matter, and what to avoid.</p>
+              <h3>Browse the toolkit</h3>
+              <p>Not only models — Claude Code, Artifacts, Antigravity, Canvas, and more.</p>
             </div>
           </div>
           <div className="how-step">
             <span className="how-step__index">02</span>
             <div>
-              <h3>Do one lab</h3>
-              <p>Copy a starter prompt, practice in the real tool, check the success list.</p>
+              <h3>Check releases, then do one lab</h3>
+              <p>See what changed and when, then practice with a starter prompt.</p>
             </div>
           </div>
           <div className="how-step">

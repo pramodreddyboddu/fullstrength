@@ -15,9 +15,10 @@ export default function HowWeUpdatePage() {
       <p className="eyebrow">Ops</p>
       <h1>How Fullstrength stays live</h1>
       <p className="lede" style={{ maxWidth: "40rem" }}>
-        We watch Claude and Gemini continuously. We publish when a change
-        affects how beginners should use the tool — usually as a lab update,
-        not a news post.
+        We watch the full Claude and Gemini ecosystems — chat apps, coding
+        agents like Claude Code and Antigravity, Canvas, Deep Research, and more.
+        We publish when a change affects how beginners should use a tool —
+        usually as a catalog/timeline edit plus a lab, not a news post.
       </p>
 
       <div className="update-grid">

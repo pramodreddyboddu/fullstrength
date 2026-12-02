@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     template: "%s · Fullstrength",
   },
   description:
-    "Not AI news. Practical playbooks and labs so you can use Claude and Gemini at full strength.",
+    "Not AI news. Full Claude and Gemini toolkits, release timelines, and labs so you can use them at full strength.",
 };
 
 export default function RootLayout({

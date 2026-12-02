@@ -14,16 +14,21 @@ If any answer is yes → continue.
 
 ## Ship path (30–60 minutes)
 
-1. Open `src/data/tools.ts`
-2. Update `updatedAt` to today (`YYYY-MM-DD`)
-3. Edit `newlyUseful` (2–4 bullets max)
-4. Add a lab or mark an existing lab `tag: "Updated"` / `"New"`
-5. Run `npm run build`
-6. Commit with a message like `Update Claude playbook for <change>`
+1. Open `src/data/claude.ts` or `src/data/gemini.ts`
+2. Update playbook `updatedAt` to today (`YYYY-MM-DD`)
+3. If a new product/surface shipped, add it to `ecosystem`
+4. Add a `releases` row with plain-English summary + beginnerImpact
+5. Edit `newlyUseful` (2–4 bullets max) when beginners should change habits
+6. Add/fix a lab when people need practice
+7. Run `npm run build`
+8. Commit with a message like `Update Claude catalog for <change>`
 
 ## Sources to watch
 
-- Anthropic / Claude product blog and changelog
-- Google Gemini / Google AI product notes
+- Anthropic / Claude release notes and product blog
+- Claude Code docs / what’s new
+- Google Gemini app blog
+- Google Antigravity blog (including CLI / SDK / 2.0)
+- Gemini Code Assist / AI Studio notes
 
 Do not turn releases into a news feed. Teach the new capability.

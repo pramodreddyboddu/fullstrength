@@ -5,7 +5,7 @@ import { getTool } from "@/data/tools";
 export const metadata: Metadata = {
   title: "Gemini playbook",
   description:
-    "Learn Gemini in plain English with practical labs for briefs, tables, and work drafts.",
+    "Gemini toolkit map: App, Canvas, Deep Research, Code Assist, Antigravity, release timeline, and labs.",
 };
 
 export default function GeminiPage() {

@@ -5,7 +5,7 @@ import { getTool } from "@/data/tools";
 export const metadata: Metadata = {
   title: "Claude playbook",
   description:
-    "Learn Claude in plain English with practical labs for notes, code review, and tiny builds.",
+    "Claude toolkit map: Chat, Projects, Artifacts, Claude Code, Cowork, Computer use, release timeline, and labs.",
 };
 
 export default function ClaudePage() {

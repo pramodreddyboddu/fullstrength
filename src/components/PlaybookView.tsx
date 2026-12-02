@@ -1,7 +1,9 @@
 import Link from "next/link";
 import type { ToolPlaybook } from "@/data/tools";
 import { freshnessLabel, formatPlaybookDate } from "@/lib/dates";
+import { EcosystemCatalog } from "./EcosystemCatalog";
 import { LabPanel } from "./LabPanel";
+import { ReleaseTimeline } from "./ReleaseTimeline";
 
 export function PlaybookView({ tool }: { tool: ToolPlaybook }) {
   return (
@@ -22,12 +24,19 @@ export function PlaybookView({ tool }: { tool: ToolPlaybook }) {
             >
               Open {tool.name}
             </a>
+            <a className="btn btn-ghost" href="#tools">
+              Browse tools
+            </a>
+            <a className="btn btn-ghost" href="#timeline">
+              Releases
+            </a>
             <a className="btn btn-ghost" href="#labs">
-              Jump to labs
+              Labs
             </a>
           </div>
           <p className="timestamp">
-            Playbook last reviewed {formatPlaybookDate(tool.updatedAt)}
+            Playbook last reviewed {formatPlaybookDate(tool.updatedAt)} ·{" "}
+            {tool.ecosystem.length} tools tracked
           </p>
         </div>
       </section>
@@ -43,10 +52,32 @@ export function PlaybookView({ tool }: { tool: ToolPlaybook }) {
         </p>
       </section>
 
+      <section id="tools" className="shell section-block">
+        <div className="section-heading">
+          <h2>All the tools</h2>
+          <p>
+            Models matter — but these product surfaces are what you actually open
+            and build with.
+          </p>
+        </div>
+        <EcosystemCatalog tools={tool.ecosystem} />
+      </section>
+
+      <section id="timeline" className="shell section-block">
+        <div className="section-heading">
+          <h2>What released, and when</h2>
+          <p>
+            A plain-English timeline. Filter to “Worth learning” if you only want
+            beginner-impacting changes.
+          </p>
+        </div>
+        <ReleaseTimeline releases={tool.releases} />
+      </section>
+
       <section className="shell section-block">
         <div className="section-heading">
-          <h2>Features that matter</h2>
-          <p>What you will actually use while building.</p>
+          <h2>How to choose</h2>
+          <p>Quick rules of thumb.</p>
         </div>
         <div className="feature-list">
           {tool.features.map((feature) => (
@@ -108,7 +139,7 @@ export function PlaybookView({ tool }: { tool: ToolPlaybook }) {
         <div className="next-panel">
           <h2>Next</h2>
           <p>
-            Finish one lab, then open the other playbook. Depth beats coverage.
+            Finish one lab, then browse the other ecosystem. Depth beats coverage.
           </p>
           <div className="playbook-hero__actions">
             <Link
