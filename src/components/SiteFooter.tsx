@@ -11,9 +11,10 @@ export function SiteFooter() {
           </p>
         </div>
         <div className="footer-links">
-          <Link href="/claude">Claude playbook</Link>
-          <Link href="/gemini">Gemini playbook</Link>
-          <Link href="/how-we-update">How we update</Link>
+          <Link href="/claude">Claude tools</Link>
+          <Link href="/gemini">Gemini tools</Link>
+          <Link href="/whats-new">What’s new</Link>
+          <Link href="/how-we-update">How we keep this current</Link>
         </div>
       </div>
     </footer>

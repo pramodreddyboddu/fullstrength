@@ -3,7 +3,7 @@ import { PlaybookView } from "@/components/PlaybookView";
 import { getTool } from "@/data/tools";
 
 export const metadata: Metadata = {
-  title: "Claude playbook",
+  title: "Claude tools",
   description:
     "Claude toolkit map: Chat, Projects, Artifacts, Claude Code, Cowork, Computer use, release timeline, and labs.",
 };

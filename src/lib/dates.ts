@@ -10,16 +10,8 @@ export function formatPlaybookDate(isoDate: string) {
   return `${chicagoFormatter.format(date)} CT`;
 }
 
-export function daysSince(isoDate: string) {
-  const then = new Date(`${isoDate}T12:00:00Z`).getTime();
-  const now = Date.now();
-  return Math.max(0, Math.floor((now - then) / (1000 * 60 * 60 * 24)));
-}
-
+// Pages are prerendered at build time, so a relative label ("yesterday")
+// would freeze at whatever was true on deploy day. Always show the date.
 export function freshnessLabel(isoDate: string) {
-  const days = daysSince(isoDate);
-  if (days === 0) return "Updated today";
-  if (days === 1) return "Updated yesterday";
-  if (days < 7) return `Updated ${days} days ago`;
   return `Updated ${formatPlaybookDate(isoDate)}`;
 }

@@ -19,7 +19,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Update a playbook
 
-1. Edit `src/data/tools.ts`
+1. Edit `src/data/claude.ts` or `src/data/gemini.ts` (see `UPDATING.md`)
 2. Change `updatedAt` (YYYY-MM-DD)
 3. Adjust `newlyUseful` and add/fix a lab when a release changes beginner usage
 4. Run `npm run build` to verify

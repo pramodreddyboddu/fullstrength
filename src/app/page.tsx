@@ -1,101 +1,100 @@
-import Image from "next/image";
 import Link from "next/link";
+import { JobFinder } from "@/components/JobFinder";
+import { ToolQuiz } from "@/components/ToolQuiz";
 import { tools } from "@/data/tools";
-import { freshnessLabel } from "@/lib/dates";
+import { formatPlaybookDate } from "@/lib/dates";
+import { buildQuiz } from "@/lib/quiz";
 
 export default function HomePage() {
+  // The three newest changes worth knowing about, across both assistants.
+  const latest = tools
+    .flatMap((tool) =>
+      tool.releases
+        .filter((item) => item.beginnerImpact !== "low")
+        .map((item) => ({ ...item, vendor: tool.name })),
+    )
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, 3);
+
   return (
     <main>
-      <section className="hero">
-        <div className="hero__media" aria-hidden>
-          <Image
-            src="/images/hero.jpg"
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-          />
-          <div className="hero__veil" />
-        </div>
-        <div className="shell hero__content">
-          <p className="brand-lockup">Fullstrength</p>
-          <h1>Learn the tool. Use its full strength.</h1>
-          <p className="support">
-            Full Claude and Gemini toolkits explained plainly — products,
-            releases, and labs — so you know what to open and what to build.
+      <section className="intro">
+        <div className="shell intro__inner">
+          <h1>Learn AI tools the easy way.</h1>
+          <p className="intro__lede">
+            Tell us what you want to do. We’ll show you which tool to use and
+            walk you through it. No tech skills needed.
           </p>
-          <div className="cta-row">
-            <Link className="btn btn-primary" href="/claude">
-              Start with Claude
-            </Link>
-            <Link className="btn btn-ghost" href="/gemini">
-              Start with Gemini
-            </Link>
-          </div>
+          <ol className="steps-strip">
+            <li>
+              <span>1</span> Pick a goal
+            </li>
+            <li>
+              <span>2</span> Meet the tool
+            </li>
+            <li>
+              <span>3</span> Try it in 10 minutes
+            </li>
+          </ol>
+          <a className="btn btn-primary" href="#start">
+            Start here ↓
+          </a>
         </div>
+      </section>
+
+      <section id="start" className="shell section-block">
+        <div className="section-heading">
+          <h2>What do you want to do?</h2>
+          <p>Tap one. That’s step 1.</p>
+        </div>
+        <JobFinder />
       </section>
 
       <section className="shell section-block">
         <div className="section-heading">
-          <h2>Pick a playbook</h2>
-          <p>
-            Two ecosystems. Every major tool, what shipped when, and labs you can
-            finish today.
-          </p>
+          <h2>Not sure? Play a quick game</h2>
+          <p>Guess the right tool. Five questions, one minute.</p>
+        </div>
+        <ToolQuiz questions={buildQuiz()} />
+      </section>
+
+      <section className="shell section-block">
+        <div className="section-heading">
+          <h2>What’s new</h2>
+          <p>The latest changes to Claude and Gemini, in plain words.</p>
+        </div>
+        <ul className="news-list">
+          {latest.map((item) => (
+            <li key={`${item.vendor}-${item.date}-${item.title}`}>
+              <span className="news-list__meta">
+                {formatPlaybookDate(item.date).replace(" CT", "")} · {item.vendor}
+              </span>
+              <strong>{item.title}</strong>
+              <span>{item.forYou ?? item.summary}</span>
+            </li>
+          ))}
+        </ul>
+        <Link className="btn btn-ghost dark" href="/whats-new">
+          See all updates →
+        </Link>
+      </section>
+
+      <section className="shell section-block">
+        <div className="section-heading">
+          <h2>Or just look around</h2>
+          <p>Claude and Gemini are two popular AI assistants. See everything each one can do.</p>
         </div>
         <div className="tool-strip">
           {tools.map((tool) => (
             <Link key={tool.slug} href={`/${tool.slug}`} className="tool-link">
               <h3>{tool.name}</h3>
-              <p>{tool.tagline}</p>
-              <span className="tool-link__meta">{freshnessLabel(tool.updatedAt)}</span>
+              <p>
+                Made by {tool.vendor}. {tool.ecosystem.length} tools explained,{" "}
+                {tool.labs.length} exercises to try.
+              </p>
+              <span className="tool-link__meta">See {tool.name} tools →</span>
             </Link>
           ))}
-        </div>
-      </section>
-
-      <section className="shell section-block">
-        <div className="section-heading">
-          <h2>How it works</h2>
-          <p>One loop. No newsfeed.</p>
-        </div>
-        <div className="how-it-works">
-          <div className="how-step">
-            <span className="how-step__index">01</span>
-            <div>
-              <h3>Browse the toolkit</h3>
-              <p>Not only models — Claude Code, Artifacts, Antigravity, Canvas, and more.</p>
-            </div>
-          </div>
-          <div className="how-step">
-            <span className="how-step__index">02</span>
-            <div>
-              <h3>Check releases, then do one lab</h3>
-              <p>See what changed and when, then practice with a starter prompt.</p>
-            </div>
-          </div>
-          <div className="how-step">
-            <span className="how-step__index">03</span>
-            <div>
-              <h3>Build with confidence</h3>
-              <p>When a useful update lands, we add or fix a lab — not a headline.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="shell promise-band">
-        <div className="section-heading">
-          <h2>Not AI news</h2>
-          <p>
-            Fullstrength stays current by watching Claude and Gemini, then
-            updating the playbooks only when a change affects how you should
-            use the tool.{" "}
-            <Link href="/how-we-update" style={{ color: "var(--teal-deep)", fontWeight: 600 }}>
-              See how we update
-            </Link>
-            .
-          </p>
         </div>
       </section>
     </main>

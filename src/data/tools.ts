@@ -6,6 +6,8 @@ export type {
   EcosystemCategory,
   EcosystemTool,
   Feature,
+  Job,
+  JobOption,
   Lab,
   LabStep,
   Mistake,
@@ -13,7 +15,8 @@ export type {
   ToolPlaybook,
 } from "./types";
 
-export { categoryLabels } from "./types";
+export { categoryEmoji, categoryLabels } from "./types";
+export { jobs } from "./jobs";
 
 export const tools: ToolPlaybook[] = [claudePlaybook, geminiPlaybook];
 

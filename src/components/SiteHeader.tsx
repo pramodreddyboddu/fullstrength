@@ -1,9 +1,10 @@
 import Link from "next/link";
 
 const links = [
-  { href: "/claude", label: "Claude" },
-  { href: "/gemini", label: "Gemini" },
-  { href: "/how-we-update", label: "How we update" },
+  { href: "/#start", label: "Start" },
+  { href: "/claude", label: "Claude tools" },
+  { href: "/gemini", label: "Gemini tools" },
+  { href: "/whats-new", label: "What’s new" },
 ];
 
 export function SiteHeader() {

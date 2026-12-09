@@ -1,11 +1,39 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Lab } from "@/data/tools";
+import { setLabDone, useDoneLabs } from "@/lib/progress";
 
-export function LabPanel({ lab }: { lab: Lab }) {
+const CONFETTI = ["🎉", "✨", "🎊", "⭐", "🙌", "💪", "🎈", "✨", "🎉", "⭐"];
+
+export function LabPanel({ lab, startOpen }: { lab: Lab; startOpen?: boolean }) {
   const [copied, setCopied] = useState(false);
-  const [open, setOpen] = useState(lab.number === 1);
+  const [open, setOpen] = useState(startOpen ?? lab.number === 1);
+  const [celebrating, setCelebrating] = useState(false);
+  const [step, setStep] = useState(0);
+  const lastStep = lab.steps.length - 1;
+  const done = useDoneLabs().has(lab.id);
+
+  function toggleDone() {
+    setLabDone(lab.id, !done);
+    if (!done) {
+      setCelebrating(true);
+      window.setTimeout(() => setCelebrating(false), 1400);
+    }
+  }
+
+  // Arriving from a "Practise" link (…#lab-id) should open that lab.
+  useEffect(() => {
+    function openIfTargeted() {
+      if (window.location.hash === `#${lab.id}`) setOpen(true);
+    }
+    const frame = window.setTimeout(openIfTargeted, 0);
+    window.addEventListener("hashchange", openIfTargeted);
+    return () => {
+      window.clearTimeout(frame);
+      window.removeEventListener("hashchange", openIfTargeted);
+    };
+  }, [lab.id]);
 
   async function copyPrompt() {
     try {
@@ -18,7 +46,10 @@ export function LabPanel({ lab }: { lab: Lab }) {
   }
 
   return (
-    <article className={`lab-panel ${open ? "is-open" : ""}`}>
+    <article
+      id={lab.id}
+      className={`lab-panel ${open ? "is-open" : ""} ${done ? "is-done" : ""}`}
+    >
       <button
         type="button"
         className="lab-panel__toggle"
@@ -26,7 +57,9 @@ export function LabPanel({ lab }: { lab: Lab }) {
         onClick={() => setOpen((value) => !value)}
       >
         <div className="lab-panel__heading">
-          <span className="lab-panel__number">Lab {lab.number}</span>
+          <span className="lab-panel__number">
+            {done ? "✓ " : ""}Exercise {lab.number}
+          </span>
           {lab.tag ? <span className="lab-tag">{lab.tag}</span> : null}
           <h3>{lab.title}</h3>
           <p>{lab.goal}</p>
@@ -45,14 +78,41 @@ export function LabPanel({ lab }: { lab: Lab }) {
             <strong>You need:</strong> {lab.need}
           </p>
 
-          <ol className="lab-steps">
-            {lab.steps.map((step) => (
-              <li key={step.title}>
-                <strong>{step.title}</strong>
-                <span>{step.detail}</span>
-              </li>
-            ))}
-          </ol>
+          <div className="lab-stepper">
+            <p className="lab-stepper__count">
+              Step {step + 1} of {lab.steps.length}
+              <span className="quiz__dots" aria-hidden>
+                {lab.steps.map((item, dot) => (
+                  <span
+                    key={item.title}
+                    className={dot < step ? "is-past" : dot === step ? "is-now" : ""}
+                  />
+                ))}
+              </span>
+            </p>
+            <div aria-live="polite">
+              <p className="lab-stepper__title">{lab.steps[step].title}</p>
+              <p className="lab-stepper__detail">{lab.steps[step].detail}</p>
+            </div>
+            <div className="lab-stepper__nav">
+              <button
+                type="button"
+                className="job-pill"
+                onClick={() => setStep((value) => Math.max(0, value - 1))}
+                disabled={step === 0}
+              >
+                ← Back
+              </button>
+              <button
+                type="button"
+                className="job-pill job-pill--go"
+                onClick={() => setStep((value) => Math.min(lastStep, value + 1))}
+                disabled={step === lastStep}
+              >
+                {step === lastStep ? "Last step" : "Next step →"}
+              </button>
+            </div>
+          </div>
 
           <div className="prompt-block">
             <div className="prompt-block__top">
@@ -74,6 +134,28 @@ export function LabPanel({ lab }: { lab: Lab }) {
             <p className="stretch">
               <strong>Stretch:</strong> {lab.stretch}
             </p>
+            <div className="lab-done">
+              <button
+                type="button"
+                className={`btn lab-done__btn ${done ? "is-done" : ""}`}
+                aria-pressed={done}
+                onClick={toggleDone}
+              >
+                {done ? "Done ✓ (tap to undo)" : "I did it! 🎉"}
+              </button>
+              {celebrating ? (
+                <span className="confetti" aria-hidden>
+                  {CONFETTI.map((piece, index) => (
+                    <span
+                      key={index}
+                      style={{ "--i": index } as React.CSSProperties}
+                    >
+                      {piece}
+                    </span>
+                  ))}
+                </span>
+              ) : null}
+            </div>
           </div>
         </div>
       ) : null}

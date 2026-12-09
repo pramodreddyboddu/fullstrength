@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# daily release-check drafts (working notes)
+release-drafts/
+
+# generated single-file build for the published artifact
+artifact/index.html
+artifact/.styles.css
